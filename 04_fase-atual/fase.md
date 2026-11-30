@@ -29,7 +29,8 @@ Marque `[x]` para concluir e adicione linhas novas à vontade: elas entram no qu
 sincronização e voltam aqui com o `<!-- id:… -->` preenchido. **Não apague o marcador de id** das
 tarefas que já têm um.
 
-- [ ] Fechar as pendências técnicas da fase 2 @Agrospy !21/11/2026
+- [x] Fechar as pendências técnicas da fase 2 @Agrospy !21/11/2026
+    > Concluída em 30/11/2026: todas as subtarefas fechadas.
   > O que ficou de técnico da fase 2 entra no ar: avisos no celular, guarda de 90 dias, leitura da pasta do Drive a cada 10 minutos, dados de teste fora das empresas reais e código atualizado no GitHub. Sem teste humano (P11). Fecha pela prova automática. SPEC-3-001, CA-3-01 a CA-3-05.
   - [x] Atualizar o código do app no GitHub @Agrospy !18/11/2026
     > O espelho em 07-sistemas/comercial/codigo/ fica igual à versão publicada no Skip, arquivo por arquivo, sem chave nem senha. A partir daqui, toda task fechada atualiza o espelho. Fecha pela prova automática. SPEC-3-001, CA-3-05.
@@ -74,7 +75,8 @@ tarefas que já têm um.
   - [x] Deixar o app instalável com ícone próprio e a cor da empresa @Agrospy !26/11/2026
     > Ícones PNG para Android e iPhone, idioma pt-BR e área segura do iPhone. A cor da barra muda com a empresa. O service worker e a fila sem internet continuam funcionando. Fecha pela prova automática. SPEC-3-002, CA-3-11.
     > Concluída em 18/11/2026.
-- [ ] Redesenhar todas as telas do app no novo visual @Agrospy !03/12/2026
+- [x] Redesenhar todas as telas do app no novo visual @Agrospy !03/12/2026
+    > Concluída em 30/11/2026: todas as subtarefas fechadas.
   > Todas as telas no visual novo, cada uma com os estados de carregando, vazio, erro e sem internet e com a versão de exemplo na vitrine. As regras, os dados e os caminhos continuam iguais. Fecha pela prova automática. SPEC-3-003, CA-3-12 a CA-3-17.
   - [x] Redesenhar a tela inicial com a agenda do dia @Agrospy !27/11/2026
     > A tela "Hoje" tem:
@@ -147,7 +149,8 @@ tarefas que já têm um.
   - [x] Conferir os números do painel com a base @Agrospy !11/12/2026
     > Concluída em 25/11/2026. Conferido: 4 abertas / R$ 60.000 (1 sem valor), funil com 1 em Proposta apresentada, 1 atrasada, 1 proposta vigente de R$ 20.000, 1 visita no período, serviços na etapa 0 Contratado. Fixture limpa depois da prova.
     > Os 3 indicadores semanais passam a ser calculados no servidor e mostram erro em vez de 0 quando falham. A antiga "Visão do gestor" leva ao painel. Inclui as provas visuais e de tempo. Fecha pela prova automática. SPEC-3-005, CA-3-29.
-- [ ] Ligar produtores das duas empresas e importar a carteira @Agrospy !16/12/2026
+- [x] Ligar produtores das duas empresas e importar a carteira @Agrospy !16/12/2026
+    > Concluída em 30/11/2026. Relação entre empresas e importação com prévia, relatório e desfazer no ar (v0.0.309).
   > O produtor atendido pela Agrospy e pela Rumo Agro fica relacionado, com o histórico de cada empresa separado. A carteira entra por planilha, com prévia, relatório das linhas recusadas e opção de desfazer o lote. Fecha pela prova automática. SPEC-3-006, CA-3-30 a CA-3-36 (com a emenda de 23/11/2026: endereço de faturamento, e-mail da nota e arquivo KML).
   - [ ] Relacionar o mesmo produtor na Agrospy e na Rumo Agro @Agrospy !14/12/2026
     > Quem é Administrador das duas empresas vê os pares sugeridos (mesmo CPF/CNPJ ou mesmo nome e município) e relaciona. A ficha mostra "Também na Rumo Agro" só para quem acessa as duas, e o toque troca de empresa. Quem acessa uma só não vê nada da outra. Fecha pela prova automática. SPEC-3-006, CA-3-30 e CA-3-31.
