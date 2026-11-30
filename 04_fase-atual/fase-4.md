@@ -30,7 +30,8 @@ sincronização e voltam aqui com o `<!-- id:… -->` preenchido. **Não apague 
 tarefas que já têm um.
 
 
-- [ ] Preparar as empresas do lançamento e o perfil Administrativo @Agrospy
+- [/] Preparar as empresas do lançamento e o perfil Administrativo @Agrospy
+    > EM ANDAMENTO (30/11): banco pronto e provado — `empresas_lancamento` (3 na Teste + carga dos tenants reais), `config_financeiro` (padrão [2,4] 07:00), `envios_email`, perfil `administrativo` em vinculos, `acesso_financeiro` calculado em users (conferido), `financeiro` no tipo de avisos + ref_colecao/ref_id. Telas `/financeiro/empresas` e `/financeiro/configuracao` publicadas; falta a conferência visual final e `lib/email.js`.
   > AgroSpy, AgroSmart e Rumo Agro passam a ser as empresas de cada lançamento financeiro, a funcionária do administrativo ganha perfil próprio e os avisos financeiros chegam no app e por e-mail. Fecha pela prova automática. SPEC-4-001, CA-4-01 a CA-4-03.
   - [ ] Cadastrar AgroSpy, AgroSmart e Rumo Agro como empresas do lançamento @Agrospy
     > Tela do Administrador com nome, CNPJ (validado), razão social e e-mail da contabilidade de cada empresa. Sem CNPJ, aparece "CNPJ pendente". Fecha pela prova automática. SPEC-4-001, CA-4-01.
