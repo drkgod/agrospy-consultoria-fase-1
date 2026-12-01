@@ -30,7 +30,8 @@ sincronização e voltam aqui com o `<!-- id:… -->` preenchido. **Não apague 
 tarefas que já têm um.
 
 
-- [/] Preparar as empresas do lançamento e o perfil Administrativo @Agrospy
+- [x] Preparar as empresas do lançamento e o perfil Administrativo @Agrospy
+    > Concluída em 01/12/2026 (v0.0.318). Coleções `empresas_lancamento` (com carga nos 4 tenants: AgroSpy/AgroSmart, Rumo Agro, TESTE — Spy/Smart, TESTE — Rumo), `config_financeiro` (padrão [2,4] 07:00), `envios_email`; perfil `administrativo` em vinculos; `acesso_financeiro` calculado em users (conferido no teste.admin: 2 empresas); `financeiro` no tipo de avisos + `ref_colecao`/`ref_id`; `oportunidade` passou a opcional (migração 0072). Envio de e-mail provado: status `enviado`, registro em `envios_email` com tentativas=1, segunda chamada na mesma chave devolveu `repetido: true` sem reenviar, e o aviso financeiro foi criado no app (tipo `financeiro`). Telas `/financeiro/empresas` e `/financeiro/configuracao` no ar, com CNPJ validado por dígito verificador e recusa de repetido. LIÇÃO: o runtime NÃO aceita require de arquivo local ('Invalid module' no log) — a lógica de e-mail ficou inline no handler.
     > EM ANDAMENTO (30/11): banco pronto e provado — `empresas_lancamento` (3 na Teste + carga dos tenants reais), `config_financeiro` (padrão [2,4] 07:00), `envios_email`, perfil `administrativo` em vinculos, `acesso_financeiro` calculado em users (conferido), `financeiro` no tipo de avisos + ref_colecao/ref_id. Telas `/financeiro/empresas` e `/financeiro/configuracao` publicadas; falta a conferência visual final e `lib/email.js`.
   > AgroSpy, AgroSmart e Rumo Agro passam a ser as empresas de cada lançamento financeiro, a funcionária do administrativo ganha perfil próprio e os avisos financeiros chegam no app e por e-mail. Fecha pela prova automática. SPEC-4-001, CA-4-01 a CA-4-03.
   - [ ] Cadastrar AgroSpy, AgroSmart e Rumo Agro como empresas do lançamento @Agrospy
