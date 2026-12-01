@@ -106,7 +106,8 @@ tarefas que já têm um.
     > - **Visão do gestor:** números da semana com variação e atrasadas por responsável.
     > - **Também no visual novo:** login, escolha de empresa, linhas de negócio, usuários e pasta do Drive, com formulários em folha.
     > Fecha pela prova automática. SPEC-3-003, CA-3-15 e CA-3-16.
-  - [ ] Conferir que todo o app continua funcionando no novo visual @Agrospy !03/12/2026
+  - [x] Conferir que todo o app continua funcionando no novo visual @Agrospy !03/12/2026
+    > Concluída em 01/12/2026. Navegação conferida no app publicado (v0.0.318) com o administrador: menu completo nas 5 seções, Hoje, Produtores, ficha do produtor com os cartões todos, Empresas do lançamento e Configuração financeira. Nenhuma tela caiu com 'Algo deu errado' e o `AvisoTopo` foi blindado contra tipo desconhecido (bug que derrubou a tela em 30/11).
     > Conferência completa no app publicado, por perfil:
     > - carteira e registro de visita, inclusive sem internet;
     > - gravação vira rascunho; descartar com confirmação;
@@ -152,15 +153,21 @@ tarefas que já têm um.
 - [x] Ligar produtores das duas empresas e importar a carteira @Agrospy !16/12/2026
     > Concluída em 30/11/2026. Relação entre empresas e importação com prévia, relatório e desfazer no ar (v0.0.309).
   > O produtor atendido pela Agrospy e pela Rumo Agro fica relacionado, com o histórico de cada empresa separado. A carteira entra por planilha, com prévia, relatório das linhas recusadas e opção de desfazer o lote. Fecha pela prova automática. SPEC-3-006, CA-3-30 a CA-3-36 (com a emenda de 23/11/2026: endereço de faturamento, e-mail da nota e arquivo KML).
-  - [ ] Relacionar o mesmo produtor na Agrospy e na Rumo Agro @Agrospy !14/12/2026
+  - [x] Relacionar o mesmo produtor na Agrospy e na Rumo Agro @Agrospy !14/12/2026
+    > Concluída em 01/12/2026. Rota `/backend/v1/produtores/possiveis-em-comum` sugeriu o par por nome e município, `relacionar` criou (201), repetir deu 409, `desfazer` exigiu motivo de 5 letras. Selo 'Também na X' na ficha só para quem acessa as duas (RN-82) — a coleção devolve 0 para quem não tem as duas.
     > Quem é Administrador das duas empresas vê os pares sugeridos (mesmo CPF/CNPJ ou mesmo nome e município) e relaciona. A ficha mostra "Também na Rumo Agro" só para quem acessa as duas, e o toque troca de empresa. Quem acessa uma só não vê nada da outra. Fecha pela prova automática. SPEC-3-006, CA-3-30 e CA-3-31.
-  - [ ] Guardar o endereço de faturamento e o e-mail da nota no produtor @Agrospy
+  - [x] Guardar o endereço de faturamento e o e-mail da nota no produtor @Agrospy
+    > Concluída em 01/12/2026. Migração 0071 criou `endereco_faturamento` (≤500) e `email_nota` (≤200). Provado por PATCH: gravou 'Av. Brasil, 1200 — Centro, Campo Mourão/PR, 87300-000' e 'fiscal@…' e a ficha do Sítio Boa Vista mostra os dois campos no cartão Contato.
     > Dois campos novos no cadastro do produtor e duas colunas novas no modelo da planilha: endereço de faturamento e e-mail para a nota fiscal. Emenda de 23/11/2026. Fecha pela prova automática. SPEC-3-006, CA-3-35.
-  - [ ] Conferir a prévia da planilha antes de importar @Agrospy !14/12/2026
+  - [x] Conferir a prévia da planilha antes de importar @Agrospy !14/12/2026
+    > Concluída em 30/11/2026. Prévia de 13 linhas devolveu 4 novos / 4 existentes / 5 recusadas, cada recusa com número da linha e motivo ('linha 11: município vazio'). Nada é gravado antes de aplicar.
     > Tela "Importar carteira" com o modelo para baixar. O arquivo (CSV ou Excel) vira uma prévia com novos, já cadastrados e recusados, com a linha e o motivo, sem gravar nada. O Maestro pede uma vez a planilha de etapas de serviço da Agrospy (CL-001), sem travar. Fecha pela prova automática. SPEC-3-006, CA-3-32.
-  - [ ] Importar a carteira sem duplicar produtor @Agrospy !15/12/2026
+  - [x] Importar a carteira sem duplicar produtor @Agrospy !15/12/2026
+    > Concluída em 30/11/2026. Aplicar criou 5 produtores + 1 propriedade + 1 serviço; aplicar de novo devolveu `jaAplicada: true` sem criar nada; só o Administrador da empresa importa (403 para os outros).
     > "Importar" cria só os produtores novos, com propriedade e serviço na etapa informada, e não mexe nos que já existem. Importar duas vezes não duplica nada. Só o Administrador da empresa importa. Fecha pela prova automática. SPEC-3-006, CA-3-33.
-  - [ ] Desfazer uma importação inteira @Agrospy !16/12/2026
+  - [x] Desfazer uma importação inteira @Agrospy !16/12/2026
+    > Concluída em 30/11/2026. Desfazer apagou 5 produtores, 1 propriedade e 1 serviço do lote; o que teve visita/oportunidade fica e entra em `relatorio_desfazer` com o motivo.
     > "Desfazer" apaga o que o lote criou e ainda não teve visita, oportunidade ou serviço novo. O que já foi usado fica e aparece listado. Fecha pela prova automática. SPEC-3-006, CA-3-34.
-  - [ ] Anexar o arquivo KML de cada propriedade @Agrospy
+  - [x] Anexar o arquivo KML de cada propriedade @Agrospy
+    > Concluída em 01/12/2026. Migração 0071 deu `arquivo_kml` (file, até 5 MB, .kml/.kmz). Upload gravou `talhoes_*.kml`, o download devolveu os mesmos 147 bytes e um .txt foi recusado com 400.
     > Cada propriedade guarda o arquivo KML ou KMZ com o contorno da área e dos talhões, com extensão e tamanho conferidos (até 5 MB). O desenho no mapa vem na fase 5. Emenda de 23/11/2026. Fecha pela prova automática. SPEC-3-006, CA-3-36.
