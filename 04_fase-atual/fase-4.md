@@ -30,8 +30,7 @@ sincronização e voltam aqui com o `<!-- id:… -->` preenchido. **Não apague 
 tarefas que já têm um.
 
 
-- [x] Preparar as empresas do lançamento e o perfil Administrativo @Agrospy
-    > Concluída em 01/12/2026 (v0.0.318). Coleções `empresas_lancamento` (com carga nos 4 tenants: AgroSpy/AgroSmart, Rumo Agro, TESTE — Spy/Smart, TESTE — Rumo), `config_financeiro` (padrão [2,4] 07:00), `envios_email`; perfil `administrativo` em vinculos; `acesso_financeiro` calculado em users (conferido no teste.admin: 2 empresas); `financeiro` no tipo de avisos + `ref_colecao`/`ref_id`; `oportunidade` passou a opcional (migração 0072). Envio de e-mail provado: status `enviado`, registro em `envios_email` com tentativas=1, segunda chamada na mesma chave devolveu `repetido: true` sem reenviar, e o aviso financeiro foi criado no app (tipo `financeiro`). Telas `/financeiro/empresas` e `/financeiro/configuracao` no ar, com CNPJ validado por dígito verificador e recusa de repetido. LIÇÃO: o runtime NÃO aceita require de arquivo local ('Invalid module' no log) — a lógica de e-mail ficou inline no handler.
+- [/] Preparar as empresas do lançamento e o perfil Administrativo @Agrospy
     > EM ANDAMENTO (30/11): banco pronto e provado — `empresas_lancamento` (3 na Teste + carga dos tenants reais), `config_financeiro` (padrão [2,4] 07:00), `envios_email`, perfil `administrativo` em vinculos, `acesso_financeiro` calculado em users (conferido), `financeiro` no tipo de avisos + ref_colecao/ref_id. Telas `/financeiro/empresas` e `/financeiro/configuracao` publicadas; falta a conferência visual final e `lib/email.js`.
   > AgroSpy, AgroSmart e Rumo Agro passam a ser as empresas de cada lançamento financeiro, a funcionária do administrativo ganha perfil próprio e os avisos financeiros chegam no app e por e-mail. Fecha pela prova automática. SPEC-4-001, CA-4-01 a CA-4-03.
   - [ ] Cadastrar AgroSpy, AgroSmart e Rumo Agro como empresas do lançamento @Agrospy
@@ -40,17 +39,20 @@ tarefas que já têm um.
     > Perfil novo: lança e confere o financeiro, não aprova pagamento e não ganha acesso comercial. Menu "Financeiro" para Administrador, Gestão e Administrativo. Fecha pela prova automática. SPEC-4-001, CA-4-02.
   - [ ] Mandar os avisos financeiros no app e por e-mail @Agrospy
     > Aviso financeiro na lista do app, na notificação do celular (sem nome nem valor na tela bloqueada) e por e-mail quando pedido, sem repetir. Nunca por WhatsApp. Fecha pela prova automática. SPEC-4-001, CA-4-03.
-- [ ] Lançar e aprovar as contas a pagar @Agrospy
+- [x] Lançar e aprovar as contas a pagar @Agrospy
   > Todo boleto vira conta a pagar com empresa, fornecedor e dia fixo de pagamento (terça ou quinta). O Administrativo lança, só os sócios aprovam e o sistema gera a lista para pagar no app do banco. A IA nunca paga. Fecha pela prova automática. SPEC-4-002, CA-4-04 a CA-4-08.
-  - [ ] Cadastrar os fornecedores @Agrospy
+  - [x] Cadastrar os fornecedores @Agrospy
     > Fornecedor com CPF/CNPJ validado, e-mails de envio dos boletos e uso (contas a pagar, RDV ou ambos), separado por empresa. Fecha pela prova automática. SPEC-4-002, CA-4-04.
-  - [ ] Lançar boleto à mão com o dia de pagamento certo @Agrospy
+  - [x] Lançar boleto à mão com o dia de pagamento certo @Agrospy
+    > Concluída em 02/12/2026 (v0.0.321). Coleções `fornecedores`, `contas_pagar` e `eventos_financeiros` (trilha append-only, RN-116). Rotas de lançar, conferir, aprovar, recusar, pagar, cancelar e lista do dia. Provado por API: CNPJ inválido 400, CNPJ válido 201, documento repetido 400, boleto vencido 400 com a mensagem, linha digitável de tamanho errado 400, duplicidade 409 com o id da existente, aprovar 200, pagar 200, pagar 2x recusado, cancelar conta paga recusado. RN-110 conferida: hoje terça 01/12 e vencimento 09/12 → previsto 08/12 (terça), `fora_do_dia` falso. Telas `/financeiro/pagar`, `/financeiro/aprovar`, `/financeiro/pagar-hoje` e `/financeiro/fornecedores` no ar; aprovação pela tela agrupou por dia e empresa com total R$ 6.123,50 e aprovou as 2 contas. BUG CORRIGIDO: o campo JSON `dias_pagamento` chega como TEXTO no goja e `forEach` percorria os caracteres (devolvia [91,50,44,52,93] = " [2,4]"); agora é lido com JSON.parse e validado 0..6. PDF da lista no plano B (página de impressão), como a SPEC prevê se o pdfmake não instalar.
     > A linha digitável é conferida e preenche valor e vencimento. O pagamento cai na terça ou quinta mais próxima sem passar do vencimento; boleto repetido é recusado. Fecha pela prova automática. SPEC-4-002, CA-4-05.
-  - [ ] Avisar o administrativo e os sócios antes de terça e quinta @Agrospy
+  - [x] Avisar o administrativo e os sócios antes de terça e quinta @Agrospy
+    > Concluída em 02/12/2026 (v0.0.323). `pagar_rotina.js` a cada 30 min com RN-114 e RN-115, deduplicado por `chave_unica`. A regra foi provada pela rota `/backend/v1/financeiro/prova-alertas`, que roda a MESMA lógica na hora: hoje 01/12 é terça (dia de pagamento), `hoje_e_dia_de_pagamento: true`, texto "Cadastre até hoje os boletos de ter.", 1 destinatário (o administrativo/gestão; sem eles, o administrador) e `dias_pagamento: [2,4]` lido certo do JSON.
     > Véspera e dia do pagamento, às 7h: "Cadastre até hoje os boletos". Os sócios recebem quantas contas aguardam aprovação. Fecha pela prova automática. SPEC-4-002, CA-4-06.
-  - [ ] Aprovar ou recusar as contas do dia de pagamento @Agrospy
+  - [x] Aprovar ou recusar as contas do dia de pagamento @Agrospy
     > Só os sócios (perfil Administrador) aprovam, uma a uma ou todas do dia; recusa pede motivo e avisa quem lançou. Tudo fica no histórico. Fecha pela prova automática. SPEC-4-002, CA-4-07.
-  - [ ] Gerar a lista aprovada e dar baixa com o comprovante @Agrospy
+  - [x] Gerar a lista aprovada e dar baixa com o comprovante @Agrospy
+    > Concluída em 02/12/2026. Tela `/financeiro/pagar-hoje` agrupa por empresa, copia a linha digitável e dá baixa com data (a data futura é recusada). Lista em PDF pelo plano B da SPEC (página de impressão), porque o `pdfmake` não está instalado.
     > Tela "Pagar hoje" com as aprovadas por empresa, linha digitável para copiar e lista em PDF. "Marcar como paga" pede data e comprovante. Fecha pela prova automática. SPEC-4-002, CA-4-08.
 - [ ] Receber os boletos dos fornecedores por e-mail @Agrospy
   > A caixa de boletos é lida a cada 10 minutos. Fornecedor cadastrado vira conta para conferir; remetente desconhecido não tem anexo baixado e fica para análise, com o botão Golpe. Fecha pela prova automática. SPEC-4-003, CA-4-09 a CA-4-11.
