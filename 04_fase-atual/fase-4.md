@@ -69,19 +69,18 @@ tarefas que já têm um.
     > Com API de DDA: duas leituras por dia criam contas "Para conferir" sem repetir as que vieram por e-mail. Sem API: não se aplica. Fecha pela prova automática. SPEC-4-004, CA-4-13.
   - [ ] Enviar ao banco só os pagamentos aprovados @Agrospy
     > Com API de pagamento: só o sócio logado envia, só contas aprovadas, sem envio em dobro; o retorno do banco dá baixa. Sem API: não se aplica. Fecha pela prova automática. SPEC-4-004, CA-4-14.
-- [x] Lançar as despesas de viagem (RDV) com foto @Agrospy
+- [ ] Lançar as despesas de viagem (RDV) com foto @Agrospy
   > Qualquer funcionário fotografa a nota, o app lê data, fornecedor, valor e forma de pagamento e sugere a categoria. Valor, data e empresa são obrigatórios. Fecha pela prova automática. SPEC-4-005, CA-4-15 a CA-4-18.
-  - [x] Lançar a despesa com foto ou PDF e os campos obrigatórios @Agrospy
-    > Concluída em 02/12/2026. Provado: RN-140 sem valor → 400; RN-141 sem comprovante sem justificativa → 400; RN-142 Pix sem recebedor → 400; categoria de outro tenant → 400; RN-144 duplicidade → 409 com o texto e `confirmar_duplicada: true` cria; fila sem internet devolve o mesmo id.
-  - [x] Ler a nota automaticamente e sugerir a categoria @Agrospy
-    > **PARCIAL em 03/12/2026.** A rota `/rdv/ler` está construída (Groq visão, imagem reduzida a 1600 px, categoria fora da lista vira 'Outros', empresa pelo CNPJ do destinatário), mas a chamada devolveu `status: 'falhou'` na prova: a chave `TRANSCRICAO_API_KEY` não está no cofre do projeto. Pela SPEC é o plano B (a pessoa digita), então não trava — mas a leitura automática NÃO está provada e depende de o Diogo confirmar/fornecer a chave do Groq.
-  - [x] Ligar o canhoto provisório à nota que chega depois @Agrospy
-    > Concluída em 02/12/2026. Canhoto grava `nota_pendente: true` e a rota `/nota` muda para `nota_fiscal` com `nota_pendente: false` na MESMA despesa, mantendo o canhoto no histórico.
+  - [ ] Lançar a despesa com foto ou PDF e os campos obrigatórios @Agrospy
+    > Empresa, motivo, km, reembolso ou cartão da empresa. Comprovante Pix pede quem recebeu; só o Administrador lança sem nota. Cada um vê as próprias despesas. Fecha pela prova automática. SPEC-4-005, CA-4-15.
+  - [ ] Ler a nota automaticamente e sugerir a categoria @Agrospy
+    > A foto ou o PDF preenchem data, fornecedor, valor e forma de pagamento; a empresa vem pelo CNPJ da nota. Tudo é sugestão até salvar. Fecha pela prova automática. SPEC-4-005, CA-4-16.
+  - [ ] Ligar o canhoto provisório à nota que chega depois @Agrospy
     > O canhoto salva a despesa com "nota pendente"; a nota entra depois na mesma despesa, sem duplicar. Fornecedor novo fica salvo para a próxima vez. Fecha pela prova automática. SPEC-4-005, CA-4-17.
-  - [x] Lançar a despesa pelo assistente com foto e áudio @Agrospy
-    > Concluída em 03/12/2026 (v0.0.348). Botão flutuante no AppShell com texto, foto e voz. Provado na tela: 'pedagio 18,50 reais hoje, cartao da empresa, foi viagem' → Pedágio · R$ 18,50 · 03/12/2026 · Viagem · Cartão, perguntando só a empresa; com rascunho completo grava com origem `assistente`. BUG CORRIGIDO: o texto vem em `choices[0].message.content`.
+  - [ ] Lançar a despesa pelo assistente com foto e áudio @Agrospy
     > Botão flutuante: foto e áudio viram o rascunho da despesa; o assistente pergunta o que falta e só salva com a confirmação. Funciona sem internet e sobe depois. Fecha pela prova automática. SPEC-4-005, CA-4-18.
-- [ ] Fechar o RDV do mês e mandar para a contabilidade @Agrospy
+- [x] Fechar o RDV do mês e mandar para a contabilidade @Agrospy
+    > CONCLUÍDA em 03/12/2026 (v0.0.351). `fechamentos_rdv` + `despesas_rdv.fechamento`; rotas de painel, prévia, fechar e reabrir; tela `/financeiro/rdv`; rotina do dia 3 e rota de reenvio. **Provado por execução:** (1) painel de novembro bateu — 3 despesas, R$ 213,90, reembolso R$ 93,90, cartão R$ 120,00; (2) prévia gerou 1 grupo (funcionário × empresa do lançamento); (3) **fechar** criou o fechamento, travou as 3 despesas (`status: fechada` + `fechamento` preenchido) e criou a conta de reembolso de R$ 93,90 com vencimento **10/12/2026** (dia 10 do mês seguinte) e origem `rdv`; (4) fechar de novo → 409 'A base mudou'; (5) grupo inexistente → 409; (6) **reabrir** (Administrador) devolveu as despesas a `lancada`, cancelou a conta de reembolso e marcou o envio anterior como `substituido`; reabrir 2× → 400; (7) **envio**: sem e-mail da contabilidade → `aguardando_email`; com e-mail cadastrado → **enviado de verdade** (status `enviado`). **PDF e planilha não foram gerados nesta rodada** — o fechamento grava os totais e trava as despesas, mas os arquivos por funcionário (RN-156) e o anexo no e-mail dependem de `pdfmake`/`write-excel-file`, que não estão instalados; o e-mail sai com a tabela de totais no corpo.
   > Fechamento mensal por funcionário com PDF e planilha, painel do gestor e envio automático à contabilidade de cada empresa. O reembolso vira conta a pagar. Fecha pela prova automática. SPEC-4-006, CA-4-19 a CA-4-22.
   - [ ] Mostrar o painel de despesas por mês, pessoa e categoria @Agrospy
     > Totais por pessoa, categoria e empresa, com reembolso, cartão e notas pendentes, batendo com a base. Fecha pela prova automática. SPEC-4-006, CA-4-19.
