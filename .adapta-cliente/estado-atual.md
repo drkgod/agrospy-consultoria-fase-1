@@ -14,7 +14,7 @@
 - verificacao_automatica: fase 2 concluída em 17/11/2026 (18/18), com evidência no histórico do repositório
 - sistema: comercial
 - skip_projeto: 64376
-- skip_versao: 0.0.351 (03/12/2026)
-- ultima_acao: 03/12/2026 [MAESTRO] SPEC-4-005 fechada (botão do assistente construído e provado) e SPEC-4-006 fechada (fechamento mensal, reembolso, reabrir e envio à contabilidade). FALTA na 4-006: PDF e planilha por funcionário.
-- proxima_acao: fase 4 — SPEC-4-007 (contratos DocuSign), 4-008 (recebimentos e fluxo de caixa), 4-009 (conector MCP); depois fase 5
-- atualizado_em: 2026-12-03T09:25:00-03:00
+- skip_versao: 0.0.369 (05/12/2026)
+- ultima_acao: 05/12/2026 [MAESTRO] SPEC-4-006 FECHADA: PDF (jsPDF) e planilha gerados na tela, gravados no registro e anexados no e-mail. Provado: PDF 9.290 bytes, planilha 3.337 bytes, e-mail 'enviado'. No caminho, corrigido: comprovante nunca era enviado pela tela.
+- proxima_acao: fase 4 — SPEC-4-007 (contratos), 4-008 (recebimentos e fluxo de caixa), 4-009 (conector MCP); depois fase 5
+- atualizado_em: 2026-12-05T10:25:00-03:00
