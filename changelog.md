@@ -7,6 +7,7 @@
 - SPEC-4-010 LOOP-01: indicador, baseline, ciclo semanal (rotina do Skip segunda 08:00) e contestação.
 - SPEC-5-001 auditoria (ganchos nas operações das fases 1–4, histórico migrado, tela e CSV); SPEC-5-002 desligamento com transferência, relatório de uso e erros do app; SPEC-5-003 mapa por KML (leitor provado; tela a publicar); SPEC-5-004 LOOP-02; SPEC-5-005 suíte `tools/regressao/rodar.mjs` (12 verdes, 7 pendentes, 1 em espera, 0 vermelhos).
 - Correções no caminho: o perfil `administrativo` não existia no select de `vinculos.perfil` (a 0069 não gravou) — corrigido na 0081 com o usuário `teste.administrativo`; marcas das tasks 4-002 a 4-005 que um commit do Maestro de 05/12 tinha desfeito em `fase-4.md` foram restauradas.
+- 2ª rodada (v0.0.386): leitura real do Gmail dos boletos e envio/DDA do Sicredi ligados ao painel (desligados sem chave); botões "Gerar contrato" na oportunidade ganha, "Novo contrato" e "Mapa das áreas" na ficha; suíte 5-005 refeita (12 verdes, 7 pendentes, 1 em espera, 0 vermelhos).
 - Fase 3: rotina do Drive a cada 10 min pronta e desligada até as chaves do Google; ícone PNG 512×512 gerado em `07-sistemas/comercial/assets/` (subir pelo editor do Skip).
 
 ## [23/11/2026] — Emenda da consultoria: fases 4 e 5 na mesma fila

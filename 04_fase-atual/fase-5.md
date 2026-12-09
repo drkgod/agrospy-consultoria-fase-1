@@ -52,6 +52,7 @@ tarefas que já têm um.
   > CONSTRUÍDA 09/12/2026 (v0.0.380/0.0.384). Leitor provado fora do navegador; EM ESPERA a prova na tela publicada e os KML reais (CL-PEND-017). Evidência: 05_entregas/fase-5/spec-5-003/
   > O arquivo KML de cada propriedade vira contorno no mapa da ficha e no mapa da carteira, com nome e área de cada talhão. Fecha pela prova automática. SPEC-5-003, CA-5-07 a CA-5-09.
   - [/] Desenhar as áreas do KML na ficha do produtor @Agrospy
+    > 09/12/2026 (v0.0.386): atalho "Mapa das áreas" na ficha do produtor quando há KML — a publicar.
     > Leitor: 3 talhões → 3 polígonos com nomes; KMZ = KML; só ponto → 1 ponto; inválido → erro tratado; área = @turf/area (erro 0,0000%). Cache com hash (409 com hash velho) no servidor. Falta: publicar a tela e abrir na ficha (rota /produtores/:id/mapa).
     > Aba "Mapa" em satélite com os talhões, área calculada e aviso quando difere do cadastro. Aceita KML e KMZ. Fecha pela prova automática. SPEC-5-003, CA-5-07 e CA-5-08.
   - [/] Mostrar o mapa da carteira @Agrospy

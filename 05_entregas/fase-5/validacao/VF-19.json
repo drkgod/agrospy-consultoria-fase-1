@@ -4,6 +4,6 @@
   "status": "pendente",
   "motivo": "rotas de falha simulada de Groq/OneSignal/Gmail não existem; DocuSign/MCP desligados provados nas SPECs 4-007/4-010",
   "passos": [],
-  "em": "2026-12-09T17:19:18.343Z",
+  "em": "2026-12-09T18:43:50.869Z",
   "app": "https://agrospy-8aca5.shrd04.internal.goskip.dev"
 }

@@ -63,16 +63,19 @@ tarefas que já têm um.
     > E-mail de quem não é fornecedor aparece só com remetente, assunto e data, sem baixar anexo, até alguém analisar. Fecha pela prova automática. SPEC-4-003, CA-4-10.
   - [ ] Bloquear remetente com o botão Golpe @Agrospy
     > "Golpe" põe o remetente (ou o domínio, ou o fornecedor) na lista de bloqueio; o próximo e-mail dele é descartado sem aviso. Só o Administrador desbloqueia. Fecha pela prova automática. SPEC-4-003, CA-4-11.
-  - [ ] Ligar a caixa de e-mail dos boletos ao sistema @Agrospy
+  - [/] Ligar a caixa de e-mail dos boletos ao sistema @Agrospy
+    > EM ESPERA SÓ DA CHAVE (09/12/2026, v0.0.386): rotina `gmail_boletos_10min` lê a caixa pelo Gmail API (só leitura), baixa o PDF só de fornecedor cadastrado, extrai o texto e passa pelas mesmas regras da RN-120 a RN-126; 3 falhas seguidas pausam a caixa. Liga quando o Administrador preencher o Google em Conexões e APIs e ativar a caixa dos boletos.
     > Liga a caixa real pelo aplicativo do Google da Agrospy (Gmail, só leitura). Depende de a Agrospy informar a caixa e autorizar uma vez; sem isso, fica em espera. Fecha pela prova automática. SPEC-4-003, CA-4-09.
 - [x] Ligar o banco Sicredi aos boletos e pagamentos @Agrospy
     > CONCLUÍDA em 02/12/2026 (v0.0.341) com a integração com API **em espera (CL-PEND-014)** — que é o próprio critério da SPEC para o caso sem API. Registrado em `06_notas/2026-sicredi-apis.md` a pergunta pronta ao gerente do Sicredi (DDA, pagamento, sandbox, certificado digital). **Provado:** (1) `modo = sem_integracao` → selo 'Banco não integrado — pague pelo app do Sicredi com a lista aprovada' e **nenhuma rotina roda** (DDA devolve `rodou: false`); (2) **RN-132 / CA-4-14** — enviar conta `lancada` → 409 com o motivo, conta `aprovada` → enviada e `agendado`; (3) **'uma vez só'** — reenviar a mesma conta → 409 'já enviada (agendado)'; (4) **sem login → 401** no envio; (5) **RN-131 / CA-4-13** — DDA em homologação cria o boleto novo e na 2ª rodada devolve 'já lançado' (não duplica). Ao fim, o modo voltou para `sem_integracao`, que é o estado válido.
   > Se o Sicredi tiver API para a conta, os boletos do DDA entram para conferência e os pagamentos aprovados vão ao banco. Sem API, vale a lista aprovada. Fecha pela prova automática. SPEC-4-004, CA-4-12 a CA-4-14.
   - [ ] Levantar com o Sicredi as APIs de DDA e de pagamento @Agrospy
     > A Agrospy pergunta uma vez ao gerente quais APIs a conta tem; a resposta fica registrada. Sem API, as telas mostram "Banco não integrado". Fecha pela prova automática. SPEC-4-004, CA-4-12.
-  - [ ] Trazer os boletos do DDA para conferência @Agrospy
+  - [/] Trazer os boletos do DDA para conferência @Agrospy
+    > EM ESPERA (v0.0.386): em homologação/produção a leitura usa o endpoint de DDA confirmado pelo Sicredi (campo no painel) com as credenciais do painel; sem credencial a tela diz "Banco não integrado" e nada roda (provado nas duas empresas de teste).
     > Com API de DDA: duas leituras por dia criam contas "Para conferir" sem repetir as que vieram por e-mail. Sem API: não se aplica. Fecha pela prova automática. SPEC-4-004, CA-4-13.
-  - [ ] Enviar ao banco só os pagamentos aprovados @Agrospy
+  - [/] Enviar ao banco só os pagamentos aprovados @Agrospy
+    > EM ESPERA (v0.0.386): o envio real (token do Sicredi + endpoint de pagamento do painel, chave de idempotência = id da conta) substituiu o resultado simulado fora do modo simulado; sem credencial devolve 409 e a lista aprovada continua valendo.
     > Com API de pagamento: só o sócio logado envia, só contas aprovadas, sem envio em dobro; o retorno do banco dá baixa. Sem API: não se aplica. Fecha pela prova automática. SPEC-4-004, CA-4-14.
 - [x] Lançar as despesas de viagem (RDV) com foto @Agrospy
   > Qualquer funcionário fotografa a nota, o app lê data, fornecedor, valor e forma de pagamento e sugere a categoria. Valor, data e empresa são obrigatórios. Fecha pela prova automática. SPEC-4-005, CA-4-15 a CA-4-18.
@@ -105,6 +108,7 @@ tarefas que já têm um.
     > CONCLUÍDA 09/12/2026 (v0.0.372). Provado: modelo com {{campo_inexistente}} → 400; editar ativo cria v2 e o contrato antigo fica na v1; Administrativo e Comercial → 403; modelo FICTÍCIO criado em todas as empresas.
     > Modelos com campos fechados e versões. Até chegar o modelo real da Agrospy, vale o modelo fictício de pulverização com drone, que não vai para cliente. Fecha pela prova automática. SPEC-4-007, CA-4-23.
   - [x] Gerar o contrato a partir da venda ganha @Agrospy
+    > 09/12/2026 (v0.0.386): botão "Gerar contrato" (ou "Ver contrato") na tela da oportunidade ganha e "Novo contrato" na ficha do produtor (Admin/Gestão) — telas a publicar.
     > CONCLUÍDA 09/12/2026. Provado na fixture (R$ 48.000 = 8.000 + 2×20.000, 320 ha): 3 linhas de pagamento iguais à condição, 0 "{{" no HTML, valor por extenso; sem área → "Falta preencher: área" e envio 400; Comercial só da própria venda (outro → 403).
     > Produtor, propriedade, área, serviço, valor e parcelas vêm da venda; o que faltar aparece em "Falta preencher" e trava o envio. Fecha pela prova automática. SPEC-4-007, CA-4-24.
   - [/] Mandar o contrato para assinatura pelo DocuSign @Agrospy
