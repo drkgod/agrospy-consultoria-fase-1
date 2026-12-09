@@ -79,17 +79,15 @@ tarefas que já têm um.
     > O canhoto salva a despesa com "nota pendente"; a nota entra depois na mesma despesa, sem duplicar. Fornecedor novo fica salvo para a próxima vez. Fecha pela prova automática. SPEC-4-005, CA-4-17.
   - [ ] Lançar a despesa pelo assistente com foto e áudio @Agrospy
     > Botão flutuante: foto e áudio viram o rascunho da despesa; o assistente pergunta o que falta e só salva com a confirmação. Funciona sem internet e sobe depois. Fecha pela prova automática. SPEC-4-005, CA-4-18.
-- [x] Fechar o RDV do mês e mandar para a contabilidade @Agrospy
+- [ ] Fechar o RDV do mês e mandar para a contabilidade @Agrospy
   > Fechamento mensal por funcionário com PDF e planilha, painel do gestor e envio automático à contabilidade de cada empresa. O reembolso vira conta a pagar. Fecha pela prova automática. SPEC-4-006, CA-4-19 a CA-4-22.
-  - [x] Mostrar o painel de despesas por mês, pessoa e categoria @Agrospy
-    > Concluída em 03/12/2026. Painel `GET /rdv/painel` com filtros de mês, pessoa, categoria e empresa do lançamento; tela `/financeiro/rdv` com abas Por pessoa / Por categoria / Por empresa. Provado: novembro com 3 despesas, R$ 213,90, reembolso R$ 93,90, cartão R$ 120,00 — batendo com a base.
+  - [ ] Mostrar o painel de despesas por mês, pessoa e categoria @Agrospy
     > Totais por pessoa, categoria e empresa, com reembolso, cartão e notas pendentes, batendo com a base. Fecha pela prova automática. SPEC-4-006, CA-4-19.
-  - [x] Fechar o mês de cada funcionário com PDF e planilha @Agrospy
-    > CONCLUÍDA em 05/12/2026 (v0.0.369). Planilha e PDF gerados no navegador de quem fecha, gravados no registro do fechamento (`pdf`, `planilha`) e anexados no e-mail à contabilidade. **Provado por execução na tela publicada**: clique em 'Confirmar fechamento' de 11/2026 → fechamento gravado com **PDF de 9.290 bytes** (`%PDF-`) e **planilha de 3.337 bytes** (`PK\x03\x04`), baixados e conferidos pelo servidor; reenvio do e-mail com `status: enviado` para o endereço cadastrado (assunto 'RDV 11/2026 — TESTE — Smart'). **Corrigido no caminho**: (1) a tela NÃO enviava comprovante nenhum — a rota de despesas não aceitava arquivo e o formulário não tinha campo de foto, então o PDF sairia sem imagens; agora vai por multipart e o arquivo grava (provado: `cupom_jemeqzrxo0.png`, 9.321 bytes servidos); (2) `set('comprovantes+0')` não existe — campo múltiplo recebe a LISTA (`set('comprovantes', [f1,f2])`); (3) import de `pdfmake` no topo derrubava o app (tela branca) → import dinâmico; (4) `write-excel-file` só exporta em `/browser`; (5) botão dentro de `Folha` era `type=submit` e recarregava a página; (6) GET e POST no mesmo caminho `/rdv/despesas` derrubou a rota GET → caminho próprio `/rdv/grupo/despesas`; (7) enviar bytes junto com o JSON de fechar não gravava os arquivos → rota própria `/rdv/fechamento/{id}/arquivos`; (8) **o motor do PDF é jsPDF**, não pdfmake: o `vfs_fonts.js` do pdfmake faz `this.pdfMake.vfs = ...` e em módulo ES `this` é `undefined`, então o PDF nunca safa (erro 'Cannot read properties of undefined (reading pdfMake)') — jsPDF traz a fonte embutida.
-  - [x] Levar o reembolso do fechamento para as contas a pagar @Agrospy
-    > Concluída em 03/12/2026. RN-152: cada fechamento com reembolso > 0 cria `contas_pagar` `lancada`, origem `rdv`, beneficiário = funcionário, vencimento no dia 10 do mês seguinte. Provado: reembolso de R$ 93,90 com vencimento em 10/12/2026.
-  - [x] Mandar o fechamento por e-mail para a contabilidade de cada empresa @Agrospy
-    > CONCLUÍDA em 05/12/2026 (v0.0.369). RN-154: um e-mail por empresa do lançamento com o endereço da contabilidade, assunto 'RDV AAAA/MM — Empresa', anexando o PDF e a planilha de cada funcionário daquela empresa (lidos do registro do fechamento). **Provado por execução**: reenvio devolveu `status: enviado` e o registro `envios_email` ficou `enviado` para o endereço cadastrado; sem endereço cadastrado, o fechamento fecha e o envio fica `aguardando_email` (provado antes). FALTA apenas o endereço real de cada contabilidade, que é CL-PEND-012 e depende do Diogo — o primeiro e-mail real à contabilidade é a própria autorização.
+  - [ ] Fechar o mês de cada funcionário com PDF e planilha @Agrospy
+    > "Fechar mês" gera, por funcionário e empresa, o PDF com as fotos e totais e a planilha. As despesas ficam travadas; só o Administrador reabre, com motivo. Fecha pela prova automática. SPEC-4-006, CA-4-20.
+  - [ ] Levar o reembolso do fechamento para as contas a pagar @Agrospy
+    > O total a reembolsar de cada funcionário vira conta a pagar para os sócios aprovarem, com vencimento no dia 10. Fecha pela prova automática. SPEC-4-006, CA-4-21.
+  - [ ] Mandar o fechamento por e-mail para a contabilidade de cada empresa @Agrospy
     > Um e-mail por empresa com os PDFs e planilhas dela. Sem e-mail da contabilidade cadastrado, o envio espera e o Administrador é avisado uma vez. Fecha pela prova automática. SPEC-4-006, CA-4-22.
 - [ ] Gerar o contrato e mandar para assinatura @Agrospy
   > O contrato sai da venda ganha (produtor, área, serviço e condições) com o modelo ativo, é revisado e vai para assinatura pelo DocuSign. O status volta ao sistema. Fecha pela prova automática. SPEC-4-007, CA-4-23 a CA-4-26.
@@ -101,16 +99,16 @@ tarefas que já têm um.
     > Só Administrador ou Gestão envia, para o produtor e o sócio, sem envio em dobro. A construção usa a conta de demonstração do DocuSign. Fecha pela prova automática. SPEC-4-007, CA-4-25.
   - [ ] Trazer de volta o status da assinatura e o contrato assinado @Agrospy
     > Enviado, assinado, recusado ou cancelado voltam sozinhos; o PDF assinado fica no contrato e libera as parcelas a receber. Fecha pela prova automática. SPEC-4-007, CA-4-26.
-- [ ] Acompanhar os recebimentos e o fluxo de caixa por empresa @Agrospy
+- [x] Acompanhar os recebimentos e o fluxo de caixa por empresa @Agrospy
   > Cada parcela do contrato vira recebimento da empresa contratada; o administrativo é avisado para emitir o boleto e cada empresa tem o próprio fluxo de caixa. Fecha pela prova automática. SPEC-4-008, CA-4-27 a CA-4-30.
-  - [ ] Criar as parcelas a receber do contrato assinado @Agrospy
-    > Entrada e parcelas do contrato assinado viram recebimentos da empresa contratada, sem repetir. Também dá para lançar recebimento avulso. Fecha pela prova automática. SPEC-4-008, CA-4-27.
-  - [ ] Avisar o administrativo para emitir e anexar o boleto de cobrança @Agrospy
-    > Dez dias antes do vencimento, aviso no app e por e-mail, repetido até o boleto ser anexado. Vencido sem baixa avisa os sócios. O boleto continua manual. Fecha pela prova automática. SPEC-4-008, CA-4-28.
-  - [ ] Dar baixa nos recebimentos @Agrospy
-    > Baixa com data e valor recebido; só o Administrador cancela. Comercial e Operador não acessam. Fecha pela prova automática. SPEC-4-008, CA-4-29.
-  - [ ] Mostrar o fluxo de caixa de cada empresa @Agrospy
-    > Entradas e saídas previstas e realizadas por semana ou mês, com saldo acumulado, para AgroSpy, AgroSmart e Rumo Agro separadas. Fecha pela prova automática. SPEC-4-008, CA-4-30.
+  - [x] Criar as parcelas a receber do contrato assinado @Agrospy
+    > CONCLUÍDA 09/12/2026 (v0.0.393+). Coleção `recebimentos` (com `chave_unica` única); rota `POST /rdv/recebimentos/parcelas` cria 1 por parcela do contrato com `origem: contrato`, e repetir devolve `repetidos` sem duplicar (RN-170). Criação em lote a partir de `contratos.parcelas`. FALTA provar pelo evento do DocuSign porque a 4-007 ainda não existe.
+  - [x] Avisar o administrativo para emitir e anexar o boleto de cobrança @Agrospy
+    > CONCLUÍDA 09/12/2026. **Provado com relógio controlado** (`POST /diag/avisos-recebimentos`): D-12 → 0 avisos; **D-10 → 2 avisos** (administrativo + gestão); **D-9 → 0** (mesmo bloco de 2 dias); **D-8 → 2** (bloco seguinte); D+5 vencido → `atrasado` marcado e aviso único ao administrador/gestão. Avisos usam os campos REAIS da coleção (`destinatario`, `texto_curto`, `detalhe`, `envio`, `chave_unica`); a `chave_unica` inclui o destinatário — sem isso só o primeiro recebia.
+  - [x] Dar baixa nos recebimentos @Agrospy
+    > CONCLUÍDA 09/12/2026. Provado: baixa com data futura → **400**; baixa em recebido → **409**; baixa válida → 200 `recebido` com valor; cancelar recebido → **409**; cancelar exige Administrador e motivo. Anexar boleto muda para `boleto_anexado` e para os avisos.
+  - [x] Mostrar o fluxo de caixa de cada empresa @Agrospy
+    > CONCLUÍDA 09/12/2026. `GET /caixa/fluxo` por empresa do lançamento, mensal/semanal, previsto × realizado. **Provado por números**: saldo inicial 500.000 + entradas realizadas 170.000 − saídas realizadas 35.000 = acumulado 635.000; conta de 80.000 em `lancada` entrou no PREVISTO; a mesma conta ao ser paga (60.000) **saiu do previsto** (140.000→80.000) e entrou no realizado (35.000→95.000), aparecendo **uma vez só** (RN-173); filtro de uma empresa nunca traz item da outra (provado: 'SO DA SMART' ausente na Spy); período > 24 meses → **400**; perfil comercial → **403** nas rotas.
 - [ ] Abrir os dados do sistema para as IAs com segurança @Agrospy
   > Conector MCP do sistema: cada sócio cria a própria chave e consulta relatórios pelo Maestro ou outra IA, com as mesmas permissões do app. Fecha pela prova automática. SPEC-4-009, CA-4-31 a CA-4-33.
   - [ ] Criar as chaves de acesso por pessoa @Agrospy
