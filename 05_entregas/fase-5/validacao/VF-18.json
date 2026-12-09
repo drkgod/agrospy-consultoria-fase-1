@@ -1,0 +1,22 @@
+{
+  "id": "VF-18",
+  "titulo": "Sem dado sensível nas respostas",
+  "status": "verde",
+  "motivo": "",
+  "passos": [
+    {
+      "nome": "CPF",
+      "ok": true
+    },
+    {
+      "nome": "linha digitável",
+      "ok": true
+    },
+    {
+      "nome": "chave privada",
+      "ok": true
+    }
+  ],
+  "em": "2026-12-09T17:19:18.342Z",
+  "app": "https://agrospy-8aca5.shrd04.internal.goskip.dev"
+}

@@ -1,0 +1,32 @@
+--- CA-4-31 chaves
+admin.a cria leitura+lancar_rdv: 201 {'prefixo': 'agsp_0q2', 'escopos': ['leitura', 'lancar_rdv'], 'expira_em': '2027-03-09', 'aviso': 'Copie agora: a chave não aparece de novo.'}
+registro guarda hash? False | guarda a chave? False
+gestão cria lancar_rdv: 403 {"data": {}, "message": "Só o sócio (Administrador) cria chave que lança despesa.", "status": 403}
+gestão cria leitura: 201 ['leitura']
+admin cria leitura p/ comercial1: 201
+revogar 200 | chamada com chave revogada: 401
+chave expirada: 401 | chave inventada: 401 | GET /mcp: 405
+--- CA-4-32 protocolo e ferramentas
+initialize 200 2025-06-18 {'name': 'agrospy-sistema', 'version': '1.0.0'}
+notifications/initialized 202
+tools/list 10 ['resumo_comercial', 'fila_prioridades', 'contas_a_pagar', 'fluxo_de_caixa', 'despesas_rdv', 'contratos', 'recebimentos', 'lancar_despesa_rdv', 'indicador_follow_up', 'sugestoes_reabordagem']
+ferramenta de aprovar/pagar/enviar? []
+contas_a_pagar: MCP 32 3901506 | direto 32 3901506
+fluxo_de_caixa igual à rota: True
+recebimentos: MCP 4 | direto 4
+contratos: MCP 6 | direto 6
+despesas_rdv 11/2026: MCP 6 35870 | direto 6 35870
+resumo_comercial igual ao painel (admin): True
+fila_prioridades ok: True
+comercial1 contas_a_pagar: {'code': -32003, 'message': 'sem permissão'}
+comercial1 resumo == painel do comercial1: True
+varredura: e-mail 0 | telefone 0 | CPF 0 | linha digitável 0
+--- CA-4-33 lançar despesa
+sem data/empresa: True ['data (AAAA-MM-DD)', 'empresa_lancamento', 'categoria']
+lança: {'gravado': True, 'id': 'pmb2gyh2tonnocd', 'resumo': 'Despesa de R$ 37,50 em 08/12/2026 (Alimentação, TESTE — Smart) lançada em "Minhas despesas".'}
+repete em 10 min: True True
+despesa: mcp True 3750 ['comprovante_mcp_jd6kdpsopr.png']
+chave só leitura: {'code': -32003, 'message': 'sem permissão'}
+--- limite 60/min
+62 pings: 200 x 62 | 429 x 0
+70 pings em 3.9s: 200 x 65 | 429 x 5

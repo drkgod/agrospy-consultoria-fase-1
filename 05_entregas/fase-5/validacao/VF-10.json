@@ -1,0 +1,22 @@
+{
+  "id": "VF-10",
+  "titulo": "Contas a pagar",
+  "status": "verde",
+  "motivo": "",
+  "passos": [
+    {
+      "nome": "lança",
+      "ok": true
+    },
+    {
+      "nome": "aprova (sócio)",
+      "ok": true
+    },
+    {
+      "nome": "cancela",
+      "ok": true
+    }
+  ],
+  "em": "2026-12-09T17:19:15.215Z",
+  "app": "https://agrospy-8aca5.shrd04.internal.goskip.dev"
+}

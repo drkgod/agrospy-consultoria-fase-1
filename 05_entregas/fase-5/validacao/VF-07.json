@@ -1,0 +1,14 @@
+{
+  "id": "VF-07",
+  "titulo": "Funil até o ganho",
+  "status": "verde",
+  "motivo": "",
+  "passos": [
+    {
+      "nome": "existe venda ganha de teste",
+      "ok": true
+    }
+  ],
+  "em": "2026-12-09T17:19:14.180Z",
+  "app": "https://agrospy-8aca5.shrd04.internal.goskip.dev"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "VF-17",
+  "titulo": "LOOP-02",
+  "status": "verde",
+  "motivo": "",
+  "passos": [
+    {
+      "nome": "resumo das sugestões",
+      "ok": true
+    },
+    {
+      "nome": "operador não vê",
+      "ok": true
+    }
+  ],
+  "em": "2026-12-09T17:19:18.341Z",
+  "app": "https://agrospy-8aca5.shrd04.internal.goskip.dev"
+}

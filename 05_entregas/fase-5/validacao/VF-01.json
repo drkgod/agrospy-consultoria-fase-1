@@ -1,0 +1,34 @@
+{
+  "id": "VF-01",
+  "titulo": "Acesso por empresa e perfil",
+  "status": "verde",
+  "motivo": "",
+  "passos": [
+    {
+      "nome": "teste.comercial1 não lista produtores da Teste B",
+      "ok": true
+    },
+    {
+      "nome": "teste.gestao não lista produtores da Teste B",
+      "ok": true
+    },
+    {
+      "nome": "teste.operador não lista produtores da Teste B",
+      "ok": true
+    },
+    {
+      "nome": "teste.administrativo não lista produtores da Teste B",
+      "ok": true
+    },
+    {
+      "nome": "comercial1 sem rota financeira",
+      "ok": true
+    },
+    {
+      "nome": "operador sem auditoria",
+      "ok": true
+    }
+  ],
+  "em": "2026-12-09T17:19:13.666Z",
+  "app": "https://agrospy-8aca5.shrd04.internal.goskip.dev"
+}

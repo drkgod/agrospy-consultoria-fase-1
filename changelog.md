@@ -1,3 +1,14 @@
+## [09/12/2026] — Consultoria executa o resto do escopo: fase 4 (4-007 a 4-010), fase 5 e painel Conexões
+- Pedido do Rodrigo em 09/12/2026: executar todo o escopo e deixar um painel de administração para as APIs. Skip 64376 de 0.0.369 para 0.0.385 (backend aplicado; telas novas só na prévia, sem publicar).
+- Painel **Conexões e APIs** (`/config/conexoes`, só Administrador): Google (Drive e Gmail), DocuSign, Sicredi, OneSignal e Groq; chave nunca volta para a tela (só os 4 últimos caracteres), liga/desliga, "Testar conexão" só de leitura, passo a passo ao lado de cada campo, auditoria sem o valor. Coleção `integracoes` sem regra de API; os hooks leem o cofre do Skip primeiro.
+- SPEC-4-007 contratos: modelos com versão e modelo fictício, geração da venda ganha, envio e status (Connect com HMAC + consulta a cada 30 min). Provado com o simulador; DocuSign real em espera (CL-PEND-015).
+- SPEC-4-008 recebimentos e fluxo de caixa: parcelas do contrato assinado, aviso de cobrança e de atraso (rotina 07:00), baixa, fluxo por empresa igual ao cálculo direto.
+- SPEC-4-009 conector MCP (`/backend/v1/mcp`): chaves por pessoa, 10 ferramentas (8 da SPEC + LOOP-01 e LOOP-02), lançar despesa de RDV.
+- SPEC-4-010 LOOP-01: indicador, baseline, ciclo semanal (rotina do Skip segunda 08:00) e contestação.
+- SPEC-5-001 auditoria (ganchos nas operações das fases 1–4, histórico migrado, tela e CSV); SPEC-5-002 desligamento com transferência, relatório de uso e erros do app; SPEC-5-003 mapa por KML (leitor provado; tela a publicar); SPEC-5-004 LOOP-02; SPEC-5-005 suíte `tools/regressao/rodar.mjs` (12 verdes, 7 pendentes, 1 em espera, 0 vermelhos).
+- Correções no caminho: o perfil `administrativo` não existia no select de `vinculos.perfil` (a 0069 não gravou) — corrigido na 0081 com o usuário `teste.administrativo`; marcas das tasks 4-002 a 4-005 que um commit do Maestro de 05/12 tinha desfeito em `fase-4.md` foram restauradas.
+- Fase 3: rotina do Drive a cada 10 min pronta e desligada até as chaves do Google; ícone PNG 512×512 gerado em `07-sistemas/comercial/assets/` (subir pelo editor do Skip).
+
 ## [23/11/2026] — Emenda da consultoria: fases 4 e 5 na mesma fila
 - Decisão da consultoria com o Diogo na call de 23/11/2026: as fases 4 e 5 foram liberadas junto com a fase 3, numa fila só, para o Maestro construir até o fim sem parar.
 - Fase 4 (`04_fase-atual/fase-4.md`, 10 SPECs e 47 tasks): empresas do lançamento (AgroSpy, AgroSmart e Rumo Agro) e perfil Administrativo; contas a pagar com aprovação dos sócios, terça e quinta; boletos por e-mail só de fornecedor cadastrado, com o botão Golpe; DDA e pagamento pelo Sicredi se houver API; RDV com foto e leitura automática; fechamento mensal com envio à contabilidade; contratos com assinatura pelo DocuSign; recebimentos e fluxo de caixa por empresa; conector MCP; LOOP-01.

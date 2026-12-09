@@ -1,0 +1,14 @@
+{
+  "id": "VF-20",
+  "titulo": "Indicadores do kickoff",
+  "status": "verde",
+  "motivo": "",
+  "passos": [
+    {
+      "nome": "painel responde",
+      "ok": true
+    }
+  ],
+  "em": "2026-12-09T17:19:18.492Z",
+  "app": "https://agrospy-8aca5.shrd04.internal.goskip.dev"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "VF-12",
+  "titulo": "RDV",
+  "status": "pendente",
+  "motivo": "foto/assistente no navegador; e-mail real à contabilidade espera CL-PEND-012",
+  "passos": [
+    {
+      "nome": "painel do RDV responde",
+      "ok": true
+    }
+  ],
+  "em": "2026-12-09T17:19:15.363Z",
+  "app": "https://agrospy-8aca5.shrd04.internal.goskip.dev"
+}

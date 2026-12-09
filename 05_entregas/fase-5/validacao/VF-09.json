@@ -1,0 +1,22 @@
+{
+  "id": "VF-09",
+  "titulo": "Perfil Administrativo",
+  "status": "verde",
+  "motivo": "",
+  "passos": [
+    {
+      "nome": "vê o fluxo de caixa",
+      "ok": true
+    },
+    {
+      "nome": "não aprova conta",
+      "ok": true
+    },
+    {
+      "nome": "não envia contrato",
+      "ok": true
+    }
+  ],
+  "em": "2026-12-09T17:19:14.603Z",
+  "app": "https://agrospy-8aca5.shrd04.internal.goskip.dev"
+}

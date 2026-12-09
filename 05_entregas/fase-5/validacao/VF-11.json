@@ -1,0 +1,9 @@
+{
+  "id": "VF-11",
+  "titulo": "Boletos por e-mail e banco",
+  "status": "em_espera",
+  "motivo": "Gmail real (OAuth da Agrospy) e API do Sicredi (CL-PEND-014) — painel Conexões pronto",
+  "passos": [],
+  "em": "2026-12-09T17:19:15.216Z",
+  "app": "https://agrospy-8aca5.shrd04.internal.goskip.dev"
+}

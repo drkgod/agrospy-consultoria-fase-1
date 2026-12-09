@@ -1,0 +1,7 @@
+KML 3 talhões -> 3 polígonos: Talhão 1, Talhão 2, Talhão 3
+  Talhão 1 101.62 ha | turf 101.62 | erro 0.0000%
+  Talhão 2 228.65 ha | turf 228.65 | erro 0.0000%
+  Talhão 3 406.47 ha | turf 406.47 | erro 0.0000%
+KMZ igual ao KML: true
+KML só ponto -> 1 Point
+inválido -> erro tratado: Arquivo não é um KML válido.

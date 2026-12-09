@@ -1,0 +1,17 @@
+fixture loop01: 200 {"nome": "loop01", "criados": {"atrasadas_criadas": 6, "produtor": "f76x2f897v6r50n", "oportunidades": 19, "em_dia_criadas": 13}}
+CA-4-34 indicador: 20 abertas, 14 em dia = 0.7 | sem ação em dia: 6
+cálculo direto hoje: 20 14 0.7
+baseline rota: {'fim': '2026-12-08', 'percentual': 0.8929, 'dias_com_dado': 7, 'inicio': '2026-12-02'} | cálculo direto: 0.8929
+Teste B (0 abertas?): 0 sem_dado None
+comercial1 indicador: 403 {"data": {}, "message": "Só Administrador e Gestão veem o indicador.", "status": 403}
+--- CA-4-35/36 ciclo
+comercial1 grava ciclo: 403 {"data": {}, "message": "Só o Administrador grava ciclo do loop.", "status": 403}
+ciclo 1: {'inicio': '2026-12-21', 'medicao': 0, 'situacao': 'fechado', 'empresa': 'mvlcktsj49sd08d', 'ciclo': 'ssyat6ph01i4pl8', 'fim': '2026-12-27', 'baseline': 1, 'alvo': 0.9, 'veredito': 'nao_atingiu'}
+repetir ciclo 1: {'empresa': 'mvlcktsj49sd08d', 'ciclo': 'ssyat6ph01i4pl8', 'repetido': True, 'veredito': 'nao_atingiu'}
+ciclo 2 com conector desligado, tentativa 1 : pendente sem_dado
+ciclo 2 com conector desligado, tentativa 2 : pendente sem_dado
+ciclo 2 com conector desligado, tentativa 3 : pausado sem_dado
+religado, ciclo 2: {'empresa': 'mvlcktsj49sd08d', 'ciclo': 'm06pc1345m5dsh1', 'fim': '2027-01-03', 'medicao': 0, 'veredito': 'nao_atingiu', 'situacao': 'fechado', 'inicio': '2026-12-28', 'baseline': 1, 'alvo': 0.9}
+ciclos gravados na Teste A: 4 [('2026-12-07', 'atingiu', 'fechado'), ('2026-12-14', 'nao_atingiu', 'fechado'), ('2026-12-28', 'nao_atingiu', 'fechado'), ('2026-12-21', 'nao_atingiu', 'fechado')]
+oportunidades iguais antes/depois: True
+contestar: 200 {"ok": true, "veredito": "atingiu"}

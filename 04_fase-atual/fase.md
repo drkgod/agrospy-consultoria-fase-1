@@ -45,6 +45,7 @@ tarefas que já têm um.
     > A rotina de limpeza passa a guardar os áudios dos rascunhos e as conversas do assistente por 90 dias, como o Diogo decidiu em 09/11. Fecha pela prova automática. SPEC-3-001, CA-3-02.
     > Concluída em 17/11/2026.
   - [/] Ler a pasta do Drive a cada 10 minutos @Agrospy !20/11/2026
+    > EM ESPERA SÓ DA CHAVE (09/12/2026, Skip v0.0.385): rotina `drive_pasta_10min` no ar — a cada 10 min lê a pasta (Drive API, só leitura), baixa os áudios novos e cria o rascunho "drive" (dedup por id do arquivo). Fica desligada até o Administrador preencher o Google (ID do cliente, chave secreta, refresh token e ID da pasta) em Configurações → Conexões e APIs e tocar "Testar conexão". Passo a passo ao lado de cada campo.
     > Com o aplicativo do Google da Agrospy ligado uma vez (o Maestro manda o passo a passo), cada gravação nova na pasta vira rascunho sozinha em até 10 minutos, sem duplicar. Sem isso, a importação sob demanda continua, e a task fica em andamento com a pendência no STATUS. Fecha pela prova automática. SPEC-3-001, CA-3-03.
     > EM ANDAMENTO (17/11/2026): falta o aplicativo OAuth do Google no cofre (segredos GOOGLE_*). A importação sob demanda continua funcionando. Roteiro entregue ao Diogo nesta data.
 - [x] Deixar o app com cara de aplicativo de celular @Agrospy !26/11/2026
@@ -73,6 +74,7 @@ tarefas que já têm um.
     > Fecha pela prova automática. SPEC-3-002, CA-3-07 e CA-3-08.
     > Concluída em 18/11/2026.
   - [x] Deixar o app instalável com ícone próprio e a cor da empresa @Agrospy !26/11/2026
+    > 09/12/2026: PNG quadrado 512×512 próprio gerado a partir do selo da marca em `07-sistemas/comercial/assets/icone-512.png` (e o SVG de origem). EM ESPERA: o MCP do Skip não grava binário — subir o arquivo em `public/icone-512.png` pelo editor do Skip e apontar no manifest e no apple-touch-icon.
     > Ícones PNG para Android e iPhone, idioma pt-BR e área segura do iPhone. A cor da barra muda com a empresa. O service worker e a fila sem internet continuam funcionando. Fecha pela prova automática. SPEC-3-002, CA-3-11.
     > Concluída em 18/11/2026.
 - [x] Redesenhar todas as telas do app no novo visual @Agrospy !03/12/2026

@@ -1,0 +1,35 @@
+fixture 200 12
+CA-5-10 comercial1: [('Reab 01', 1, 'regra'), ('Reab 02', 1, 'regra'), ('Reab 03', 1, 'regra'), ('Reab 04', 2, 'regra'), ('ta Rita', 3, 'regra')]
+esperado P01,P02,P03 (1), P04 (2), P05 (3): False
+outros vendedores: ['Reab 09']
+gerar de novo na semana: 3 novas
+comercial1 vê só as dele: True 10
+teste.operador resumo: 403
+teste.administrativo resumo: 403
+CA-5-11 aceitar P01: 200 {'ok': True, 'oportunidade': '2uj9c2kikre1vxx', 'proxima_acao_data': '2026-12-12'}
+  oportunidade: Reabordagem Reabordar 2026-12-12 True
+descartar sem motivo: 400 {"data": {}, "message": "Escolha o motivo: já falei, não é o momento, não é cliente ou outro.", "status": 400}
+descartar P05 nao_e_cliente: 200 {"ok": true}
+daqui a 35 dias, P05 volta? False
+oportunidade nova P02: 400
+CA-5-12 ciclo D+5: {'empresa': 'mvlcktsj49sd08d', 'convertidas': 0, 'semana': '2026-11-30', 'alvo': 0.3, 'veredito': 'sem_dado', 'ciclo': '8lx839gdpptte0f', 'expiradas': 0, 'taxa': None, 'baseline': 0}
+ciclo D+16: {'empresa': 'mvlcktsj49sd08d', 'taxa': 0, 'alvo': 0.3, 'veredito': 'nao_atingiu', 'ciclo': 'r9i75writw7y3le', 'convertidas': 0, 'expiradas': 8, 'semana': '2026-12-07', 'baseline': 0}
+status finais: {'expirada': 9, 'descartada': 2, 'sugerida': 6} taxa 0
+=== SPEC-5-004 conversão (relógio de teste)
+semana 2026-11-30 comercial1: [('ab 01 B', 1), ('ab 02 B', 1), ('ab 03 B', 1), ('ab 04 B', 2), ('ab 05 B', 3)]
+repetir na mesma semana: 0 novas (limite 5/semana)
+contato (oportunidade nova) do P02: 200
+ciclo hoje: {'convertidas': 1, 'expiradas': 0}
+ciclo 16/12 (14 dias): {'empresa': 'mvlcktsj49sd08d', 'convertidas': 0, 'expiradas': 5, 'semana': '2026-11-30', 'taxa': 0.1667, 'baseline': 0.0833, 'alvo': 0.3, 'ciclo': '8lx839gdpptte0f', 'veredito': 'nao_atingiu'}
+semana 30/11: {'expirada': 5, 'virou_contato': 1} taxa 0.1667
+=== SPEC-5-002 desligamento
+prévia: {'produtores': 2, 'oportunidades_abertas': 9, 'acoes_pendentes': 9, 'rascunhos_a_descartar': 0, 'chaves_api': 1}
+gestão: 403 | gestão desliga: 403
+destino inválido (operador): 400 {"data": {}, "message": "Escolha um destino válido: usuário ativo da empresa (Administrador, Gestão ou Comercial), diferente do desligado.", "status": 400}
+desligar a si mesmo: 400 {"data": {}, "message": "Você não pode desligar a si mesmo.", "status": 400}
+desligar comercial2: 400 None
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-adapta0042-Documents-2BRAIN-ADAPTA/909687df-5094-41f1-8ffb-3ce345c35a99/scratchpad/prova/p5b.py", line 24, in <module>
+    ev=call('GET','/api/collections/auditoria/records?perPage=200&filter='+q(f'empresa="{A}" && acao="responsavel_trocado" && origem="ao_vivo"'),user=ADM)[1]['totalItems']; print('linhas de troca de responsável na auditoria:',ev,'(produtores+oportunidades =',d['contagens']['produtores']+d['contagens']['oportunidades'],')')
+                                                                                                                                                                                                                                                                   ~^^^^^^^^^^^^^
+KeyError: 'contagens'

@@ -1,0 +1,27 @@
+=== SPEC-5-002 desligamento
+prévia: {'rascunhos_a_descartar': 0, 'chaves_api': 3, 'produtores': 2, 'oportunidades_abertas': 9, 'acoes_pendentes': 9}
+gestão: 403 | gestão desliga: 403
+destino inválido (operador): 400 {"data": {}, "message": "Escolha um destino válido: usuário ativo da empresa (Administrador, Gestão ou Comercial), diferente do desligado.", "status": 400}
+desligar a si mesmo: 400 {"data": {}, "message": "Você não pode desligar a si mesmo.", "status": 400}
+desligar comercial2: 200 {'sessao_encerrada': True, 'produtores': 2, 'oportunidades': 9, 'rascunhos_descartados': 0, 'chaves_revogadas': 3, 'inscricoes_inativas': 0, 'vinculos_desativados': 1}
+linhas de troca de responsável na auditoria: 11 (produtores+oportunidades = 11 )
+sessão antiga do comercial2: 401 | chave do comercial2: 401
+repetir desligamento: 400 | sem eventos novos: True
+desligar teste.multi só da Teste A: 200 False | sessão dele segue: 200
+=== CA-5-06 uso e erros
+relatório de uso: 200 [('2026-11-30', 1, {'app': 7}), ('2026-12-07', 2, {'maestro': 1})]
+despesas direto por origem: {'mcp': 1, 'app': 7}
+erro do app: 201 {"ok": true}
+gravado: /financeiro/receber | Falhou salvar valor [n] de [e-mail]
+=== SPEC-5-001 auditoria
+lançar 201 | aprovar 1 | pagar data futura (falha): 400 | pagar 200
+linhas da conta: [('conta_lancada', 'ao_vivo', True), ('conta_aprovada', 'ao_vivo', True), ('conta_paga', 'ao_vivo', True)]
+acoes recentes: ['carteira_transferida', 'chave_api_criada', 'chave_api_revogada', 'config_financeiro_alterada', 'conta_aprovada', 'conta_cancelada', 'conta_lancada', 'conta_paga', 'financeiro_lancar_rdv', 'responsavel_trocado', 'usuario_desligado', 'vinculo_desativado']
+varredura 109 linhas: e-mail 0 | telefone 0 | CPF 0 | linha digitável 0
+teste.gestao consulta: 403 | API lista: 0
+teste.administrativo consulta: 403 | API lista: 0
+teste.comercial1 consulta: 403 | API lista: 0
+criar/alterar/apagar pela API (admin): 403 403 403
+teste.rumo (outro tenant) lista: 0
+filtro conta_aprovada: rota 10 (pág.1) | direto 10 | CSV linhas 10
+histórico migrado na Teste A: 58

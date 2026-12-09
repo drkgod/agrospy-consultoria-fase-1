@@ -1,0 +1,47 @@
+--- CA-4-27
+recebimentos do contrato assinado: 3
+avulso sem empresa do lançamento: 400 {"data": {}, "message": "Informe a empresa do lançamento.", "status": 400}
+avulso 201 {'ok': True, 'id': 'pda99gt8ac35clw'}
+--- CA-4-28 relógio de teste
+2026-12-31 {'hoje': '2026-12-31', 'avisos_cobranca': 1, 'emails': 2, 'atrasos': 0, 'avisos_atraso': 0}
+2027-01-01 {'hoje': '2027-01-01', 'avisos_cobranca': 0, 'emails': 0, 'atrasos': 0, 'avisos_atraso': 0}
+2027-01-02 {'hoje': '2027-01-02', 'avisos_cobranca': 1, 'emails': 2, 'atrasos': 0, 'avisos_atraso': 0}
+anexar boleto (multipart): 200 {"ok": true, "status": "boleto_anexado"}
+2027-01-04 {'hoje': '2027-01-04', 'avisos_cobranca': 0, 'emails': 0, 'atrasos': 0, 'avisos_atraso': 0}
+2027-01-11 {'hoje': '2027-01-11', 'avisos_cobranca': 0, 'emails': 0, 'atrasos': 1, 'avisos_atraso': 3}
+2027-01-12 {'hoje': '2027-01-12', 'avisos_cobranca': 0, 'emails': 0, 'atrasos': 0, 'avisos_atraso': 0}
+entrada: boleto_anexado atrasado True
+avisos ao administrativo (cobrança): 2
+avisos ao admin.a: ['Recebimento vencido sem baixa: TESTE — F']
+e-mails registrados: [('teste.gestao@agrospy.com.br', 'sem_envio', 'prova: envio simulado (relógio'), ('teste.gestao@agrospy.com.br', 'sem_envio', 'prova: envio simulado (relógio'), ('teste.administrativo@agrospy.com.br', 'sem_envio', 'prova: envio simulado (relógio'), ('teste.administrativo@agrospy.com.br', 'sem_envio', 'prova: envio simulado (relógio')]
+--- CA-4-29
+baixa data futura: 400 {"data": {}, "message": "A data do recebimento não pode ser futura.", "status": 400}
+cancelar como administrativo: 403 {"data": {}, "message": "Só o Administrador cancela recebimento.", "status": 403}
+cancelar como admin.a: 200 {"ok": true, "status": "cancelado"}
+baixa em cancelado: 409 {"data": {}, "message": "Só recebimento previsto ou com boleto anexado recebe baixa.", "status": 409}
+baixa da entrada (hoje): 200 {"status": "recebido", "ok": true}
+comercial1 POST /backend/v1/recebimentos 403 | operador 403
+comercial1 GET /backend/v1/caixa/fluxo 403 | operador 403
+comercial1 POST /backend/v1/recebimentos/tadmflh39ouuwme/baixa 403 | operador 403
+comercial1 POST /backend/v1/caixa/movimentos 403 | operador 403
+comercial1 PUT /backend/v1/caixa/saldo-inicial 403 | operador 403
+comercial1 lista recebimentos: 200 0
+--- CA-4-30 fixture do caixa
+saldo inicial Spy: 200 {"ok": true}
+saldo inicial Smart: 200 {"ok": true}
+saldo inicial como gestão: 403 {"data": {}, "message": "Só o Administrador informa o saldo inicial.", "status": 403}
+aprovar {'ok': True, 'aprovadas': 4, 'ignoradas': []}
+pagar 0 200
+pagar 3 200
+movimento 201
+movimento 201
+movimento 201
+spy fluxo == cálculo direto: True | itens da outra empresa: 0
+[{"periodo": "2026-12", "entradas_previstas": 0, "entradas_realizadas": 800000, "saidas_previstas": 0, "saidas_realizadas": 153500, "saldo": 646500, "acumulado": 1646500}, {"periodo": "2027-01", "entradas_previstas": 0, "entradas_realizadas": 70000, "saidas_previstas": 0, "saidas_realizadas": 0, "saldo": 70000, "acumulado": 1716500}, {"periodo": "2027-02", "entradas_previstas": 2000000, "entradas_realizadas": 0, "saidas_previstas": 230000, "saidas_realizadas": 0, "saldo": 1770000, "acumulado": 3486500}, {"periodo": "2027-03", "entradas_previstas": 2000000, "entradas_realizadas": 0, "saidas_previstas": 99000, "saidas_realizadas": 0, "saldo": 1901000, "acumulado": 5387500}]
+  conta paga aparece 1 vez(es), realizado = [True]
+smart fluxo == cálculo direto: True | itens da outra empresa: 0
+[{"periodo": "2026-12", "entradas_previstas": 0, "entradas_realizadas": 0, "saidas_previstas": 23870, "saidas_realizadas": 270000, "saldo": -293870, "acumulado": -343870}, {"periodo": "2027-02", "entradas_previstas": 0, "entradas_realizadas": 0, "saidas_previstas": 325000, "saidas_realizadas": 0, "saldo": -325000, "acumulado": -668870}, {"periodo": "2027-04", "entradas_previstas": 0, "entradas_realizadas": 0, "saidas_previstas": 45000, "saidas_realizadas": 0, "saldo": -45000, "acumulado": -713870}]
+  conta paga aparece 1 vez(es), realizado = [True]
+todas: colunas ['TESTE — Spy', 'TESTE — Smart'] | total períodos 5
+período de 25 meses: 400 {"data": {}, "message": "Período máximo de 24 meses por consulta.", "status": 400}
+CA-4-30 OK

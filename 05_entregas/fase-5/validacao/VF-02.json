@@ -1,0 +1,9 @@
+{
+  "id": "VF-02",
+  "titulo": "Uso sem internet",
+  "status": "pendente",
+  "motivo": "precisa de navegador em modo offline (provado na fase 1; não refeito por API)",
+  "passos": [],
+  "em": "2026-12-09T17:19:13.668Z",
+  "app": "https://agrospy-8aca5.shrd04.internal.goskip.dev"
+}

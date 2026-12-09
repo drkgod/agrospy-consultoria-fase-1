@@ -1,0 +1,18 @@
+{
+  "id": "VF-16",
+  "titulo": "Desligamento e mapa",
+  "status": "verde",
+  "motivo": "transferência real provada em evid_5002 (09/12); leitor KML provado fora do navegador (evid_5003)",
+  "passos": [
+    {
+      "nome": "gestão não desliga",
+      "ok": true
+    },
+    {
+      "nome": "relatório de uso",
+      "ok": true
+    }
+  ],
+  "em": "2026-12-09T17:19:18.059Z",
+  "app": "https://agrospy-8aca5.shrd04.internal.goskip.dev"
+}

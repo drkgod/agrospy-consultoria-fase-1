@@ -1,0 +1,110 @@
+{
+  "em": "2026-12-09T17:19:18.493Z",
+  "placar": {
+    "verde": 12,
+    "pendente": 7,
+    "em_espera": 1
+  },
+  "resultados": [
+    {
+      "id": "VF-01",
+      "status": "verde",
+      "motivo": ""
+    },
+    {
+      "id": "VF-02",
+      "status": "pendente",
+      "motivo": "precisa de navegador em modo offline (provado na fase 1; não refeito por API)"
+    },
+    {
+      "id": "VF-03",
+      "status": "verde",
+      "motivo": ""
+    },
+    {
+      "id": "VF-04",
+      "status": "pendente",
+      "motivo": "precisa de áudio real e transcrição (Groq); rota provada na fase 2"
+    },
+    {
+      "id": "VF-05",
+      "status": "pendente",
+      "motivo": "push no celular depende de inscrição real no OneSignal"
+    },
+    {
+      "id": "VF-06",
+      "status": "pendente",
+      "motivo": "capturas e axe-core no navegador; telas novas de 09/12 ainda não publicadas"
+    },
+    {
+      "id": "VF-07",
+      "status": "verde",
+      "motivo": ""
+    },
+    {
+      "id": "VF-08",
+      "status": "pendente",
+      "motivo": "provado na SPEC-3-006; não refeito nesta rodada"
+    },
+    {
+      "id": "VF-09",
+      "status": "verde",
+      "motivo": ""
+    },
+    {
+      "id": "VF-10",
+      "status": "verde",
+      "motivo": ""
+    },
+    {
+      "id": "VF-11",
+      "status": "em_espera",
+      "motivo": "Gmail real (OAuth da Agrospy) e API do Sicredi (CL-PEND-014) — painel Conexões pronto"
+    },
+    {
+      "id": "VF-12",
+      "status": "pendente",
+      "motivo": "foto/assistente no navegador; e-mail real à contabilidade espera CL-PEND-012"
+    },
+    {
+      "id": "VF-13",
+      "status": "verde",
+      "motivo": "no SIMULADOR; DocuSign demo/produção espera a conta da Agrospy (CL-PEND-015)"
+    },
+    {
+      "id": "VF-14",
+      "status": "verde",
+      "motivo": ""
+    },
+    {
+      "id": "VF-15",
+      "status": "verde",
+      "motivo": ""
+    },
+    {
+      "id": "VF-16",
+      "status": "verde",
+      "motivo": "transferência real provada em evid_5002 (09/12); leitor KML provado fora do navegador (evid_5003)"
+    },
+    {
+      "id": "VF-17",
+      "status": "verde",
+      "motivo": ""
+    },
+    {
+      "id": "VF-18",
+      "status": "verde",
+      "motivo": ""
+    },
+    {
+      "id": "VF-19",
+      "status": "pendente",
+      "motivo": "rotas de falha simulada de Groq/OneSignal/Gmail não existem; DocuSign/MCP desligados provados nas SPECs 4-007/4-010"
+    },
+    {
+      "id": "VF-20",
+      "status": "verde",
+      "motivo": ""
+    }
+  ]
+}

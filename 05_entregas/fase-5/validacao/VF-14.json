@@ -1,0 +1,22 @@
+{
+  "id": "VF-14",
+  "titulo": "Conector MCP e LOOP-01",
+  "status": "verde",
+  "motivo": "",
+  "passos": [
+    {
+      "nome": "initialize",
+      "ok": true
+    },
+    {
+      "nome": "ferramentas (≥8, nenhuma de aprovar/pagar/enviar)",
+      "ok": true
+    },
+    {
+      "nome": "indicador LOOP-01",
+      "ok": true
+    }
+  ],
+  "em": "2026-12-09T17:19:17.234Z",
+  "app": "https://agrospy-8aca5.shrd04.internal.goskip.dev"
+}

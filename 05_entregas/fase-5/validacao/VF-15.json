@@ -1,0 +1,22 @@
+{
+  "id": "VF-15",
+  "titulo": "Auditoria",
+  "status": "verde",
+  "motivo": "",
+  "passos": [
+    {
+      "nome": "tem linhas ao vivo",
+      "ok": true
+    },
+    {
+      "nome": "gestão não consulta",
+      "ok": true
+    },
+    {
+      "nome": "ninguém edita",
+      "ok": true
+    }
+  ],
+  "em": "2026-12-09T17:19:17.777Z",
+  "app": "https://agrospy-8aca5.shrd04.internal.goskip.dev"
+}

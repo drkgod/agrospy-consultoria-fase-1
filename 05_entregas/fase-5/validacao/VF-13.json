@@ -1,0 +1,26 @@
+{
+  "id": "VF-13",
+  "titulo": "Contrato → assinatura → recebimentos → caixa (simulador do DocuSign)",
+  "status": "verde",
+  "motivo": "no SIMULADOR; DocuSign demo/produção espera a conta da Agrospy (CL-PEND-015)",
+  "passos": [
+    {
+      "nome": "gera contrato",
+      "ok": true
+    },
+    {
+      "nome": "envia (simulador)",
+      "ok": true
+    },
+    {
+      "nome": "assinado cria 3 recebimentos",
+      "ok": true
+    },
+    {
+      "nome": "fluxo de caixa responde",
+      "ok": true
+    }
+  ],
+  "em": "2026-12-09T17:19:16.528Z",
+  "app": "https://agrospy-8aca5.shrd04.internal.goskip.dev"
+}

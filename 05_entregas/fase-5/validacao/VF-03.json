@@ -1,0 +1,14 @@
+{
+  "id": "VF-03",
+  "titulo": "Carteira e painel do gestor",
+  "status": "verde",
+  "motivo": "",
+  "passos": [
+    {
+      "nome": "painel responde",
+      "ok": true
+    }
+  ],
+  "em": "2026-12-09T17:19:13.811Z",
+  "app": "https://agrospy-8aca5.shrd04.internal.goskip.dev"
+}

@@ -1,0 +1,42 @@
+chave Connect (teste): 200 {"ok": true, "ativo": false}
+fixture oportunidade sc4vknvdubiqh1x ganha
+empresa contratada TESTE — Spy 11222333000181
+--- RED1/GREEN1 modelos (CA-4-23)
+ativar com campo desconhecido: 400 {"data": {"desconhecidos": {"code": "validation_invalid_value", "message": "Invalid value."}}, "message": "Campo desconhecido no modelo: campo_inexistente.", "status": 400}
+v1 {'ok': True, 'id': 'k9uiehkr5ied48a', 'versao': 1, 'status': 'rascunho'}
+ativar v1: 200 {"ok": true, "id": "k9uiehkr5ied48a", "status": "ativo"}
+administrativo cria modelo: 403 {"data": {}, "message": "Só Administrador e Gestão mexem em modelos.", "status": 403}
+comercial1 cria modelo: 403 {"data": {}, "message": "Só Administrador e Gestão mexem em modelos.", "status": 403}
+administrativo ativa: 403 {"data": {}, "message": "Só Administrador e Gestão ativam modelos.", "status": 403}
+--- GREEN2 geração (CA-4-24)
+C1 200 {'sobrou_chave': False, 'ok': True, 'id': 'vl7qa9sficjtc94', 'status': 'em_revisao', 'faltando': [], 'modelo_versao': 1, 'parcelas': 3, 'valor_total_centavos': 4800000}
+parcelas [{'numero': 0, 'valor_centavos': 800000, 'vencimento': '2027-01-10'}, {'numero': 1, 'valor_centavos': 2000000, 'vencimento': '2027-02-10'}, {'numero': 2, 'valor_centavos': 2000000, 'vencimento': '2027-03-10'}] | total 4800000 | servico TESTE — pulverização com drone | "{{" no HTML: 0 | linhas da tabela: 4 | extenso: True
+sem área → 200 rascunho ['área']
+enviar com falta: 400 {"data": {}, "message": "Falta preencher: área.", "status": 400}
+comercial1 gera da própria venda: 200 {"ok": true, "status": "em_revisao"}
+comercial2 gera venda de outro: 403 {"data": {}, "message": "O Comercial só gera contrato das próprias vendas.", "status": 403}
+administrativo gera: 403 {"data": {}, "message": "Sem permissão para gerar contrato.", "status": 403}
+--- versão: editar modelo ativo cria v2; C1 segue v1
+v2 {'ok': True, 'id': 'hpv2pr5br8iblp1', 'versao': 2, 'status': 'rascunho'}
+ativar v2: 200 {"ok": true, "id": "hpv2pr5br8iblp1", "status": "ativo"}
+v1 agora arquivado
+C2 versão 2 | C1 versão 1
+--- GREEN3 envio (CA-4-25)
+comercial1 envia: 403 {"data": {}, "message": "Só Administrador ou Gestão envia contrato para assinatura.", "status": 403}
+administrativo envia: 403 {"data": {}, "message": "Só Administrador ou Gestão envia contrato para assinatura.", "status": 403}
+admin.a envia 200 {'ok': True, 'envelope_id': 'SIM-un3NSdsN8vGRRO1R4viE', 'ambiente': 'simulador', 'assinantes': 2}
+reenvio 200 {'ok': True, 'repetido': True, 'envelope_id': 'SIM-un3NSdsN8vGRRO1R4viE', 'ambiente': 'simulador'} | mesmo envelope: True
+contrato modelo fictício 200 em_revisao
+fictício em produção: 400 {"data": {}, "message": "Modelo fictício não pode ser enviado em produção. Ative o modelo real.", "status": 400}
+produtor sem e-mail: 400 {"data": {}, "message": "Falta preencher: e-mail do produtor.", "status": 400}
+--- GREEN4 status (CA-4-26)
+HMAC inválido: 401 {"erro": "assinatura inválida"}
+recipient-completed: 200 {"ok": true}
+envelope-completed: 200 {"recebimentos_criados": 3, "pdf": true, "ok": true, "status": "assinado"}
+evento repetido: 200 {"ok": true, "sem_mudanca": true}
+contrato: assinado | pdf: contrato_assinado_simulador_pg8i9tr1fa.pdf | pdf_pendente False | assinado_em 2026-12-09 16:27:52.991Z
+recebimentos: 3 [(1, 800000, '2027-01-10', 'previsto'), (2, 2000000, '2027-02-10', 'previsto'), (3, 2000000, '2027-03-10', 'previsto')]
+recusa: 200 {"ok": true, "status": "recusado", "recebimentos_criados": 0, "pdf": false}
+cancelar (rascunho fictício): 200 {"ok": true, "status": "cancelado"}
+cancelar assinado: 409 {"data": {}, "message": "Contrato assinado não pode ser cancelado.", "status": 409}
+auditoria: ['contrato_cancelado', 'contrato_recusado', 'contrato_enviado', 'contrato_assinado', 'contrato_enviado', 'modelo_ativado', 'modelo_ativado', 'modelo_arquivado']
