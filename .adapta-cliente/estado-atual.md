@@ -14,7 +14,7 @@
 - verificacao_automatica: fase 2 concluída em 17/11/2026 (18/18), com evidência no histórico do repositório
 - sistema: comercial
 - skip_projeto: 64376
-- skip_versao: 0.0.369 (05/12/2026)
-- ultima_acao: 05/12/2026 [MAESTRO] SPEC-4-006 FECHADA: PDF (jsPDF) e planilha gerados na tela, gravados no registro e anexados no e-mail. Provado: PDF 9.290 bytes, planilha 3.337 bytes, e-mail 'enviado'. No caminho, corrigido: comprovante nunca era enviado pela tela.
-- proxima_acao: fase 4 — SPEC-4-007 (contratos), 4-008 (recebimentos e fluxo de caixa), 4-009 (conector MCP); depois fase 5
-- atualizado_em: 2026-12-05T10:25:00-03:00
+- skip_versao: 0.0.400 (09/12/2026)
+- ultima_acao: 09/12/2026 [MAESTRO] SPEC-4-008 FECHADA: recebimentos, boleto, baixa, cancelamento, avisos de cobranca/atraso e fluxo de caixa por empresa. E-mails da contabilidade cadastrados (Rumo=administrativo@rumoagro.com.br; Agrospy/AgroSmart=financeiro@agrospy.com.br).
+- proxima_acao: fase 4 — SPEC-4-007 (contratos/DocuSign, aguardando o Diogo) e 4-009 (conector MCP); depois fase 5
+- atualizado_em: 2026-12-09T17:40:00-03:00
