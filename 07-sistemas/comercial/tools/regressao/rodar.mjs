@@ -92,7 +92,7 @@ await cenario('VF-03', 'Carteira e painel do gestor', async (ok) => {
 })
 await cenario('VF-04', 'Gravação pós-visita e rascunhos', async () => ({ status: 'pendente', motivo: 'precisa de áudio real e transcrição (Groq); rota provada na fase 2' }))
 await cenario('VF-05', 'Avisos e assistente', async () => ({ status: 'pendente', motivo: 'push no celular depende de inscrição real no OneSignal' }))
-await cenario('VF-06', 'Visual e acessibilidade', async () => ({ status: 'pendente', motivo: 'capturas e axe-core no navegador; telas novas de 09/12 ainda não publicadas' }))
+await cenario('VF-06', 'Visual e acessibilidade', async () => ({ status: 'pendente', motivo: 'telas publicadas em 10/12 (0.0.419) e abertas em 390 e 1280 px sem erro nem rolagem lateral (navegar.mjs); axe-core não rodado' }))
 await cenario('VF-07', 'Funil até o ganho', async (ok) => {
   await req('POST', '/backend/v1/prova/fixture', { empresa: A, nome: 'venda-4007' }, 'teste.admin.a')
   const [s, r] = await req('GET', '/api/collections/oportunidades/records?perPage=1&filter=' + q(`empresa="${A}" && situacao="ganha"`), undefined, 'teste.admin.a')
@@ -100,7 +100,7 @@ await cenario('VF-07', 'Funil até o ganho', async (ok) => {
 })
 await cenario('VF-08', 'Produtor nas duas empresas e importação', async () => ({ status: 'pendente', motivo: 'provado na SPEC-3-006; não refeito nesta rodada' }))
 await cenario('VF-09', 'Perfil Administrativo', async (ok) => {
-  ok('vê o fluxo de caixa', (await req('GET', '/backend/v1/caixa/fluxo?empresa=' + A, undefined, 'teste.administrativo'))[0] === 200)
+  ok('vê o fluxo de caixa', (await req('GET', '/backend/v1/caixa/fluxo?empresa=' + A + '&empresa_lancamento=todas&de=2026-12-01&ate=2027-05-31', undefined, 'teste.administrativo'))[0] === 200)
   ok('não aprova conta', (await req('POST', '/backend/v1/pagar/aprovar', { ids: ['x'.repeat(15)] }, 'teste.administrativo'))[1]?.aprovadas === 0)
   ok('não envia contrato', (await req('POST', '/backend/v1/contratos/' + 'x'.repeat(15) + '/enviar', {}, 'teste.administrativo'))[0] >= 400)
 })
@@ -132,7 +132,7 @@ await cenario('VF-13', 'Contrato → assinatura → recebimentos → caixa (simu
   const sig = crypto.createHmac('sha256', hmac).update(corpo).digest('base64')
   const [s3, ev] = await req('POST', '/backend/v1/docusign/connect', corpo, undefined, { 'X-DocuSign-Signature-1': sig })
   ok('assinado cria 3 recebimentos', s3 === 200 && ev.recebimentos_criados === 3)
-  ok('fluxo de caixa responde', (await req('GET', '/backend/v1/caixa/fluxo?empresa=' + A, undefined, 'teste.administrativo'))[0] === 200)
+  ok('fluxo de caixa responde', (await req('GET', '/backend/v1/caixa/fluxo?empresa=' + A + '&empresa_lancamento=todas&de=2026-12-01&ate=2027-05-31', undefined, 'teste.administrativo'))[0] === 200)
   return { status: 'verde', motivo: 'no SIMULADOR; DocuSign demo/produção espera a conta da Agrospy (CL-PEND-015)' }
 })
 await cenario('VF-14', 'Conector MCP e LOOP-01', async (ok) => {
@@ -172,7 +172,8 @@ await cenario('VF-20', 'Indicadores do kickoff', async (ok) => {
 })
 
 // limpeza do que a suíte criou na empresa de teste (a auditoria fica)
-await req('POST', '/backend/v1/prova/fixture', { empresa: A, nome: 'limpar' }, 'teste.admin.a')
+// a limpeza por data apaga tudo da Teste A desde 09/12 (inclusive provas do Maestro): só com AGROSPY_LIMPAR=1
+if (process.env.AGROSPY_LIMPAR === '1') await req('POST', '/backend/v1/prova/fixture', { empresa: A, nome: 'limpar' }, 'teste.admin.a')
 const placar = resultados.reduce((m, r) => ((m[r.status] = (m[r.status] || 0) + 1), m), {})
 fs.writeFileSync(path.join(SAIDA, 'placar.json'), JSON.stringify({ em: new Date().toISOString(), placar, resultados: resultados.map((r) => ({ id: r.id, status: r.status, motivo: r.motivo })) }, null, 2))
 console.log('placar:', placar)
